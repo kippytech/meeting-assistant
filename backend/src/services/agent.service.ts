@@ -33,7 +33,8 @@ export type ThreadMessage = {
 function modelName() {
   // Mastra model identifiers use the provider/model form, for example
   // "google/gemini-3.8-flash" or "openai/gpt-4o-mini".
-  return process.env.AI_MODEL ?? "google/gemini-3.8-flash";
+  //return process.env.AI_MODEL ?? "google/gemini-3.8-flash";
+  return "groq/openai/gpt-oss-120b";
 }
 
 function messageText(content: unknown): string {

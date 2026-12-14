@@ -33,7 +33,9 @@ const memoryVector = new LibSQLVector({
 //   schemaName: "mastra",
 // });
 
-export function createAgentMemory() {
+type MemoryConfig = NonNullable<ConstructorParameters<typeof Memory>[0]>;
+
+export function createAgentMemory(config?: MemoryConfig) {
   return new Memory({
     storage: memoryStore,
     vector: memoryVector,
@@ -61,3 +63,7 @@ export function createAgentMemory() {
     },
   });
 }
+
+// createAgentMemory(
+//   {embedder: fastembed, embeddingDimension: 1536, embedderOptions: {}}
+// )

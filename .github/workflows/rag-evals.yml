@@ -1,0 +1,45 @@
+
+name: RAG Evaluation Regression Tests
+
+on:
+  pull_request:
+    paths:
+      - "backend/src/mastra/agents/**"
+      - "backend/src/mastra/tools/**"
+      - "backend/src/mastra/scorers/**"
+      - "backend/src/experiments/evals/**"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rag-evaluation:
+    name: RAG Evaluation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run RAG regression tests
+        run: npx vitest run src/experiments/evals/rag-regression.eval.test.ts
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
